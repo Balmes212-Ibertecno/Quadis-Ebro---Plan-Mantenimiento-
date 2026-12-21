@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="es">
 <head>
-<link rel="icon" type="image/png" href="iconE.png">
-<link rel="apple-touch-icon" href="iconE.png">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F1115"><title>QUADIS EBRO | Presupuestos</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -15,7 +13,6 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Arial,Helvet
 .ebro-logo{display:inline-flex;align-items:center;border-radius:10px;overflow:hidden;background:#202020;box-shadow:0 2px 10px rgba(0,0,0,.22);text-decoration:none}.ebro-logo img{display:block;height:48px;width:auto}
 .ebro-wordmark{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:24px;line-height:1;letter-spacing:3.5px;color:var(--ebro-black)}
 .ebro-bar{width:6px;height:24px;border-radius:2px;background:var(--ebro-red)}
-.topdate{display:inline-block;margin-top:5px;font-size:13px;letter-spacing:.4px}
 .brand-divider{width:1px;height:36px;background:rgba(255,255,255,.28)}
 .brand h1{font-size:20px;margin:0;letter-spacing:.6px;font-weight:800}
 .brand p{margin:3px 0 0;color:#E5E8EC;font-size:11px;letter-spacing:1.6px}
@@ -69,31 +66,6 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
 @media(max-width:850px){.layout{grid-template-columns:1fr}.topright{text-align:left}.wrap{margin:15px auto}.summarycard{position:static}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.brand h1{font-size:18px}.op{grid-template-columns:22px minmax(0,1fr)}.opprice{grid-column:2}.toolbar button,.toolbar .filebtn{flex:1;text-align:center}.cardbody{padding:14px}}
 @media print{body{background:#fff}.top{padding:12px 0;background:#fff;color:#0F1115;border-bottom:2px solid #B90607}.ebro-logo{box-shadow:none}.ebro-logo img{height:38px}.brand-divider{background:#C8D0D8}.brand p,.topright{color:#4B535D}.wrap{max-width:none;margin:0;padding:10px}.toolbar,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.cardbody{padding:10px}.op{padding:5px;margin:3px 0}.op input{display:none}.op.disabled{display:none}.summarycard{break-inside:avoid}.footer{display:none}.maintenance{background:#fff!important}}
-@page{size:A4;margin:9mm}
-@media print{
-html,body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.topdate{color:#0F1115!important;font-size:12px}
-.top{padding:6px 0;margin-bottom:6px}
-.brand h1{font-size:16px}.ebro-logo img{height:32px}
-.wrap{padding:0}
-.card{margin-bottom:6px;break-inside:auto}
-.cardhead{padding:6px 10px}.cardhead h2{font-size:13px}.step{font-size:9px;margin-bottom:1px}
-.cardbody{padding:7px 10px}
-.grid{gap:6px}
-.field label{font-size:10px;margin-bottom:2px}
-.field input,.field select{height:26px;font-size:12px;padding:0 7px}
-.field select{-webkit-appearance:none;appearance:none}
-.op{grid-template-columns:minmax(0,1fr) auto!important;padding:3px 6px;margin:2px 0;break-inside:avoid;font-size:11px;gap:8px}.opname{font-size:11px}.opmeta{margin-top:1px;font-size:9px}
-.help,.small,.empty{display:none!important}
-.summarycard{margin-top:6px;break-inside:avoid}
-.summaryline{padding:2px 0;font-size:11px}
-.summaryline.total{font-size:14px}
-.card:not(.summarycard):has(.small){display:none}
-.footer{display:none}
-.op:not(:has(input:checked)){display:none!important}
-.opgroup:not(:has(input:checked)){display:none!important}
-.opgroup{margin-bottom:6px}.opgroup h3{font-size:11px;margin:0 0 3px}
-}
 </style></head>
 <body>
 <header class="top">
@@ -102,7 +74,7 @@ html,body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exa
     <div class="brand-divider" aria-hidden="true"></div>
     <div><h1>QUADIS EBRO</h1><p>PRESUPUESTOS DE MANTENIMIENTO</p></div>
   </div>
-  <div class="topright">EBRO MATARÓ · GIRONA · CASTELLÓN<br>Herramienta de presupuestos de taller<br><b id="topDate" class="topdate"></b></div>
+  <div class="topright">EBRO MATARÓ · GIRONA · CASTELLÓN<br>Herramienta de presupuestos de taller</div>
 </header>
 <main class="wrap">
 <div class="toolbar no-print"><span id="dataStatus" class="status">Cargando base de datos…</span><button class="secondary" id="reloadBtn">Recargar Excel</button><label class="filebtn secondary">Seleccionar Excel<input id="excelFile" type="file" accept=".xlsb,.xlsx,.xls"></label><button class="primary" id="printBtn">Imprimir / Guardar PDF</button></div>
@@ -114,6 +86,7 @@ html,body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exa
 <div class="field"><label for="model">Modelo EBRO</label><select id="model"><option value="">Selecciona modelo</option></select></div>
 <div class="field"><label for="customer">Cliente</label><input id="customer" placeholder="Nombre y apellidos"></div>
 <div class="field"><label for="plate">Matrícula</label><input id="plate" placeholder="0000 ABC" style="text-transform:uppercase"></div>
+<div class="field"><label for="quoteDate">Fecha del presupuesto</label><input id="quoteDate" type="date"></div>
 </div>
 </div></div>
 <div class="card"><div class="cardhead"><div><div class="step">02 · Selección</div><h2>Operaciones a presupuestar</h2></div><button class="secondary no-print" id="clearBtn">Desmarcar todas</button></div><div class="cardbody"><div id="operations"><div class="empty">Carga el Excel y selecciona un modelo para mostrar las operaciones disponibles.</div></div><p class="help">Marca las operaciones que quieras incluir. Los precios se calculan con las horas y referencias del Excel y la tarifa del centro elegido.</p></div></div>
@@ -135,16 +108,41 @@ function readWorkbook(wb){const p=rows(wb.Sheets['Parámetros']);const m=rows(wb
  db.centers=p.filter(r=>r[0]).map(r=>({name:String(r[0]).trim(),city:r[1],rate:num(r[2]),vat:num(r[3])||21,km:num(r[4])||15000,months:num(r[5])||12}));
  db.models=m.filter(r=>r[0]&&String(r[0]).toUpperCase()!=='PENDIENTE'&&String(r[5]).toLowerCase()!=='no').map(r=>({id:String(r[0]).trim(),name:String(r[1]||r[0]).trim(),version:r[2],fuel:r[3],year:r[4],km:15000,months:12}));
  db.parts=b.filter(r=>r[0]).map(r=>({ref:String(r[0]).trim(),desc:String(r[1]||''),price:num(r[2])}));
- db.operations=o.filter(r=>r[0]&&r[1]).map(r=>({model:String(r[0]).trim(),code:String(r[1]).trim(),desc:String(r[2]||r[1]).trim(),hours:num(r[3]),ref:String(r[4]||'').trim(),qty:num(r[5])}));
+ const grp=new Map();
+ o.filter(r=>r[0]&&r[1]).forEach(r=>{const model=String(r[0]).trim(),code=String(r[1]).trim(),k=model+'|'+code;let op=grp.get(k);
+  if(!op){op={model,code,desc:String(r[2]||r[1]).trim(),hours:0,parts:[],labels:[]};grp.set(k,op);}
+  op.hours=Math.max(op.hours,num(r[3]));   // las horas de MO cuentan una sola vez por operación aunque haya varias filas de recambios
+  const ref=String(r[4]||'').trim(),qty=num(r[5]),label=String(r[6]||'').trim();
+  if(ref||qty)op.parts.push({ref,qty});
+  if(label&&!op.labels.includes(label))op.labels.push(label);});
+ db.operations=[...grp.values()];
  renderSelectors();dataLoaded=true;$('dataStatus').textContent=`Excel cargado · ${db.models.length} modelos · ${db.operations.length} operaciones`; $('dataStatus').className='status ok';renderOperations();calculate();}
 async function loadFromUrl(){try{if(typeof XLSX==='undefined')throw Error('No se ha podido cargar el lector Excel. Comprueba la conexión a Internet.');let res=null;for(const n of BOOKS){try{const r=await fetch(encodeURIComponent(n),{cache:'no-store'});if(r.ok){res=r;break;}}catch(_){}}if(!res)throw Error('No hay un Excel publicado junto al HTML.');const wb=XLSX.read(await res.arrayBuffer(),{type:'array'});readWorkbook(wb);}catch(e){$('dataStatus').textContent='Selecciona el archivo Excel para comenzar';$('dataStatus').className='status';}}
 function renderSelectors(){const c=$('center'),m=$('model');c.innerHTML='<option value="">Selecciona centro</option>';db.centers.forEach(x=>c.add(new Option(x.name,x.name)));m.innerHTML='<option value="">Selecciona modelo</option>';db.models.forEach(x=>m.add(new Option(`${x.name}${x.version?' · '+x.version:''}`,x.id)));if(db.centers.length===1)c.value=db.centers[0].name;}
 function currentModel(){return db.models.find(x=>x.id===$('model').value)}function currentCenter(){return db.centers.find(x=>x.name===$('center').value)}
-function operationGroups(){const model=$('model').value;const arr=db.operations.filter(x=>x.model===model);const groups=[['Mantenimiento',['MANT','REV','SERV']],['Limpiaparabrisas',['LIM']],['Frenos',['FR']],['Batería',['BAT']],['Amortiguadores',['AMO']],['Otros',[]]];return groups.map(([name,prefix])=>({name,items:arr.filter(x=>prefix.length?prefix.some(p=>x.code.toUpperCase().startsWith(p)):!['MANT','REV','SERV','LIM','FR','BAT','AMO'].some(p=>x.code.toUpperCase().startsWith(p)))})).filter(g=>g.items.length);}
-function opCost(op){const center=currentCenter();const parts=db.parts.find(p=>p.ref===op.ref);const labor=op.hours*(center?.rate||0);const spare=op.qty*(parts?.price||0);return {labor,spare,total:labor+spare,missing:!center?.rate||(!parts&&op.ref)};}
-function renderOperations(){const root=$('operations');root.innerHTML='';if(!dataLoaded||!$('model').value){root.innerHTML='<div class="empty">Carga el Excel y selecciona un modelo.</div>';return;}const groups=operationGroups();if(!groups.length){root.innerHTML='<div class="empty">No hay operaciones cargadas para este modelo. Añádelas en la hoja Operaciones del Excel.</div>';return;}groups.forEach(g=>{const section=document.createElement('div');section.className='opgroup';const h=document.createElement('h3');h.textContent=g.name;section.append(h);g.items.forEach((op)=>{const key=op.model+'|'+op.code;const cost=opCost(op);const row=document.createElement('label');row.className='op';const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(key);cb.addEventListener('change',()=>{cb.checked?selected.add(key):selected.delete(key);calculate();});const content=document.createElement('div');const name=document.createElement('div');name.className='opname';name.textContent=op.desc;const meta=document.createElement('div');meta.className='opmeta';meta.textContent=`${op.hours?op.hours.toLocaleString('es-ES')+' h de MO':'MO sin tiempo'}${op.ref?' · Ref. '+op.ref:''}${op.qty?' · Cant. '+op.qty:''}`;content.append(name,meta);const price=document.createElement('div');price.className='opprice';price.textContent=fmt(cost.total);row.append(cb,content,price);section.append(row);});root.append(section);});}
-function calculate(){const center=currentCenter();let labor=0,parts=0,count=0,missingRate=false,missingParts=[];db.operations.filter(o=>o.model===$('model').value).forEach(op=>{if(!selected.has(op.model+'|'+op.code))return;count++;const cost=opCost(op);labor+=cost.labor;parts+=cost.spare;if(!center?.rate&&op.hours)missingRate=true;if(op.ref&&!db.parts.some(p=>p.ref===op.ref))missingParts.push(op.ref);});const base=labor+parts,vatRate=center?.vat||21,vat=base*vatRate/100;$('sumCenter').textContent=center?.name||'—';$('sumModel').textContent=currentModel()?.name||'—';$('sumCount').textContent=count;$('laborTotal').textContent=fmt(labor);$('partsTotal').textContent=fmt(parts);$('baseTotal').textContent=fmt(base);$('vatLabel').textContent=`IVA (${vatRate}%)`;$('vatTotal').textContent=fmt(vat);$('grandTotal').textContent=fmt(base+vat);let warnings=[];if(missingRate)warnings.push('Falta configurar la tarifa de mano de obra del centro.');if(missingParts.length)warnings.push('Referencias sin precio en BBDD: '+[...new Set(missingParts)].join(', ')+'.');$('priceWarning').textContent=warnings.join(' ');}
+// Dos grupos: "Mantenimiento periódico" (mantenimientos por kms/año + chequeo) y "Otros" (el resto)
+const GRUPOS_OPERACIONES=['Mantenimiento periódico','Otros'];
+const sinTildes=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function esChequeo(x){return /^CHE?C?K?$/.test(String(x.code).toUpperCase())||/^chequeo/.test(sinTildes(x.desc));}
+function esMantenimientoPeriodico(x){const c=String(x.code).toUpperCase(),d=sinTildes(x.desc);
+ return /^MA\d+/.test(c)||['MANT','REV','SERV'].some(p=>c.startsWith(p))||(/mantenimiento/.test(d)&&/\d\s*kms?|\d\s*anos?/.test(d))||esChequeo(x);}
+function grupoOperacion(x){return esMantenimientoPeriodico(x)?'Mantenimiento periódico':'Otros';}
+// Orden dentro de cada grupo
+function ordenOperacion(x){const c=String(x.code).toUpperCase(),d=sinTildes(x.desc);
+ if(esMantenimientoPeriodico(x)){if(esChequeo(x))return 1e9;const m=/^MA(\d+)/.exec(c)||/(\d[\d.]*)\s*kms?/.exec(d);return m?Number(String(m[1]).replace(/\./g,'')):1e8;}
+ if(c.startsWith('LIM')||/escobill|limpiaparabrisas|limpia/.test(d))return 1;          // escobillas limpia
+ if(c.startsWith('FR')||/pastilla|disco/.test(d))return /disco/.test(d)||/2$/.test(c)?3:2;   // pastillas, luego discos + pastillas
+ if(c.startsWith('BAT')||c.startsWith('DBAT')||/bateria/.test(d))return 4;              // batería
+ if(c.startsWith('AMO')||/amortigu/.test(d))return 5;                                    // amortiguadores
+ if(c.startsWith('DDIR')||c.startsWith('ALI')||/alinea|geometria|paralelo/.test(d))return 6;   // alineado
+ return 7;}
+// Las operaciones con modelo TODOS (p. ej. el chequeo) se ofrecen en todos los modelos
+const operacionesDelModelo=()=>db.operations.filter(x=>x.model===$('model').value||String(x.model).toUpperCase()==='TODOS');
+function operationGroups(){const arr=operacionesDelModelo().map((x,i)=>({x,i}));
+ return GRUPOS_OPERACIONES.map(name=>({name,items:arr.filter(({x})=>grupoOperacion(x)===name).sort((a,b)=>(ordenOperacion(a.x)-ordenOperacion(b.x))||(a.i-b.i)).map(({x})=>x)})).filter(g=>g.items.length);}
+function opCost(op){const center=currentCenter();let spare=0,missing=false;op.parts.forEach(p=>{const part=db.parts.find(x=>x.ref===p.ref);if(p.ref&&!part)missing=true;spare+=p.qty*(part?.price||0);});const labor=op.hours*(center?.rate||0);return {labor,spare,total:labor+spare,missing:!center?.rate||missing};}
+function renderOperations(){const root=$('operations');root.innerHTML='';if(!dataLoaded||!$('model').value){root.innerHTML='<div class="empty">Carga el Excel y selecciona un modelo.</div>';return;}const groups=operationGroups();if(!groups.length){root.innerHTML='<div class="empty">No hay operaciones cargadas para este modelo. Añádelas en la hoja Operaciones del Excel.</div>';return;}groups.forEach(g=>{const section=document.createElement('div');section.className='opgroup';const h=document.createElement('h3');h.textContent=g.name;section.append(h);g.items.forEach((op)=>{const key=op.model+'|'+op.code;const cost=opCost(op);const row=document.createElement('label');row.className='op';const cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(key);cb.addEventListener('change',()=>{cb.checked?selected.add(key):selected.delete(key);calculate();});const content=document.createElement('div');const name=document.createElement('div');name.className='opname';name.textContent=op.desc;const meta=document.createElement('div');meta.className='opmeta';const pr=op.parts;meta.textContent=`${op.hours?op.hours.toLocaleString('es-ES')+' h de MO':'MO sin tiempo'}${pr.length>1?' · '+pr.length+' recambios':(pr.length===1?(pr[0].ref?' · Ref. '+pr[0].ref:'')+(pr[0].qty?' · Cant. '+pr[0].qty:''):(op.labels.length?' · '+op.labels.join(', '):''))}`;content.append(name,meta);const price=document.createElement('div');price.className='opprice';price.textContent=fmt(cost.total);row.append(cb,content,price);section.append(row);});root.append(section);});}
+function calculate(){const center=currentCenter();let labor=0,parts=0,count=0,missingRate=false,missingParts=[];operacionesDelModelo().forEach(op=>{if(!selected.has(op.model+'|'+op.code))return;count++;const cost=opCost(op);labor+=cost.labor;parts+=cost.spare;if(!center?.rate&&op.hours)missingRate=true;op.parts.forEach(p=>{if(p.ref&&!db.parts.some(x=>x.ref===p.ref))missingParts.push(p.ref);});});const base=labor+parts,vatRate=center?.vat||21,vat=base*vatRate/100;$('sumCenter').textContent=center?.name||'—';$('sumModel').textContent=currentModel()?.name||'—';$('sumCount').textContent=count;$('laborTotal').textContent=fmt(labor);$('partsTotal').textContent=fmt(parts);$('baseTotal').textContent=fmt(base);$('vatLabel').textContent=`IVA (${vatRate}%)`;$('vatTotal').textContent=fmt(vat);$('grandTotal').textContent=fmt(base+vat);let warnings=[];if(missingRate)warnings.push('Falta configurar la tarifa de mano de obra del centro.');if(missingParts.length)warnings.push('Referencias sin precio en BBDD: '+[...new Set(missingParts)].join(', ')+'.');$('priceWarning').textContent=warnings.join(' ');}
 $('excelFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(typeof XLSX==='undefined')throw Error('No se pudo cargar el lector de Excel. Comprueba Internet.');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});readWorkbook(wb);}catch(err){$('dataStatus').textContent='Error al leer el Excel: '+err.message;$('dataStatus').className='status bad';}});
-$('reloadBtn').addEventListener('click',loadFromUrl);$('printBtn').addEventListener('click',()=>window.print());$('clearBtn').addEventListener('click',()=>{selected.clear();renderOperations();calculate();});['center','model'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='model')selected.clear();renderOperations();calculate();}));function setTopDate(){const t=new Date();const p=n=>String(n).padStart(2,'0');$('topDate').textContent='Fecha del presupuesto: '+p(t.getDate())+'/'+p(t.getMonth()+1)+'/'+t.getFullYear();}
-setTopDate();window.addEventListener('beforeprint',setTopDate);loadFromUrl();
+$('reloadBtn').addEventListener('click',loadFromUrl);$('printBtn').addEventListener('click',()=>window.print());$('clearBtn').addEventListener('click',()=>{selected.clear();renderOperations();calculate();});['center','model'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='model')selected.clear();renderOperations();calculate();}));$('quoteDate').value=new Date().toISOString().slice(0,10);loadFromUrl();
 </script></body></html>
