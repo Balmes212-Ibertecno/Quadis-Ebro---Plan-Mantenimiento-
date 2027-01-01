@@ -78,7 +78,14 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
 .card:has(#center) .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .card:has(#center) .full{grid-column:1/-1}
 .field label{font-size:11px;margin-bottom:2px}.field input,.field select{height:34px;padding:0 8px;font-size:13px}
-@media print{body{background:#fff}.top{padding:12px 0;background:#fff;color:#0F1115;border-bottom:2px solid #B90607}.ebro-logo{box-shadow:none}.ebro-logo img{height:38px}.brand-divider{background:#C8D0D8}.brand p,.topright{color:#4B535D}.wrap{max-width:none;margin:0;padding:10px}.toolbar,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.cardbody{padding:10px}.oplist{display:block}.op{padding:5px;margin:3px 0}.op{grid-template-columns:minmax(0,1fr) auto}.op input{display:none}.op.disabled{display:none}.summarycard{break-inside:avoid}.footer{display:none}.maintenance{background:#fff!important}.op:not(:has(input:checked)),.opgroup:not(:has(input:checked)),.opcount{display:none!important}}
+.summarycard .cardhead{padding:9px 14px}.summarycard .cardbody{padding:8px 14px 10px}
+.summarycard .summaryline{padding-top:2px;padding-bottom:2px;margin:0;font-size:12px;line-height:1.3}
+.summarycard .grand{margin-top:5px;padding-top:5px}
+.summarycard .summaryline.total{font-size:17px;margin-top:4px;padding-top:5px}
+.summarycard .summaryline[hidden]{display:none}
+#printInfo{display:none}
+@page{margin:0}
+@media print{.topright{display:block!important;text-align:right}#printInfo{display:block;font-size:12px}.top{padding-left:10mm!important;padding-right:10mm!important;padding-top:8mm!important}.wrap{padding:10px 10mm!important}body{background:#fff}.top{padding:12px 0;background:#fff;color:#0F1115;border-bottom:2px solid #B90607}.ebro-logo{box-shadow:none}.ebro-logo img{height:38px}.brand-divider{background:#C8D0D8}.brand p,.topright{color:#4B535D}.wrap{max-width:none;margin:0;padding:10px}.toolbar,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.cardbody{padding:10px}.oplist{display:block}.op{padding:5px;margin:3px 0}.op{grid-template-columns:minmax(0,1fr) auto}.op input{display:none}.op.disabled{display:none}.summarycard{break-inside:avoid}.footer{display:none}.maintenance{background:#fff!important}.op:not(:has(input:checked)),.opgroup:not(:has(input:checked)),.opcount{display:none!important}}
 </style></head>
 <body>
 <header class="top">
@@ -87,7 +94,7 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
     <div class="brand-divider" aria-hidden="true"></div>
     <div><h1>QUADIS EBRO</h1><p>PRESUPUESTOS DE MANTENIMIENTO</p></div>
   </div>
-  <div class="topright">EBRO MATARÓ · GIRONA · CASTELLÓN<br>Herramienta de presupuestos de taller</div>
+  <div class="topright"><span class="no-print">EBRO MATARÓ · GIRONA · CASTELLÓN<br>Herramienta de presupuestos de taller</span><div id="printInfo">Fecha: <strong id="printDate"></strong><br>Presupuesto n.º <strong id="printNum"></strong></div></div>
 </header>
 <main class="wrap">
 <div class="toolbar no-print"><span id="dataStatus" class="status">Cargando base de datos…</span><button class="secondary" id="reloadBtn">Recargar Excel</button><label class="filebtn secondary">Seleccionar Excel<input id="excelFile" type="file" accept=".xlsb,.xlsx,.xls"></label><button class="primary" id="printBtn">Imprimir / Guardar PDF</button></div>
@@ -97,16 +104,16 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
 <div class="grid">
 <div class="field"><label for="center">Centro</label><select id="center"><option value="">Selecciona centro</option></select></div>
 <div class="field"><label for="model">Modelo EBRO</label><select id="model"><option value="">Selecciona modelo</option></select></div>
-<div class="field full"><label for="customer">Cliente</label><input id="customer" placeholder="Nombre y apellidos"></div>
+<div class="field"><label for="customer">Cliente</label><input id="customer" placeholder="Nombre y apellidos"></div>
 <div class="field"><label for="plate">Matrícula</label><input id="plate" placeholder="0000 ABC" style="text-transform:uppercase"></div>
-<div class="field"><label for="quoteDate">Fecha del presupuesto</label><input id="quoteDate" type="date"></div>
+<div class="field" hidden><label for="quoteDate">Fecha del presupuesto</label><input id="quoteDate" type="date"></div>
 </div>
 </div></div>
 <div class="card"><div class="cardhead"><div><div class="step">02 · Selección</div><h2>Operaciones a presupuestar</h2></div><button class="secondary no-print" id="clearBtn">Desmarcar todas</button></div><div class="cardbody"><div id="operations"><div class="empty">Carga el Excel y selecciona un modelo para mostrar las operaciones disponibles.</div></div><p class="help no-print">Marca las operaciones que quieras incluir. Los precios se calculan con las horas y referencias del Excel y la tarifa del centro elegido.</p></div></div>
 </section>
 <aside>
 <div class="card summarycard"><div class="cardhead"><div><div class="step">03 · Resultado</div><h2>Resumen del presupuesto</h2></div></div><div class="cardbody">
-<div class="summaryline"><span>Centro</span><strong id="sumCenter">—</strong></div><div class="summaryline"><span>Vehículo</span><strong id="sumModel">—</strong></div><div class="summaryline"><span>Operaciones seleccionadas</span><strong id="sumCount">0</strong></div>
+<div class="summaryline" hidden><span>Centro</span><strong id="sumCenter">—</strong></div><div class="summaryline" hidden><span>Vehículo</span><strong id="sumModel">—</strong></div><div class="summaryline" hidden><span>Operaciones seleccionadas</span><strong id="sumCount">0</strong></div>
 <div class="grand"><div class="summaryline"><span>Mano de obra</span><strong id="laborTotal">0,00 €</strong></div><div class="summaryline" id="dtoMOLine" hidden><span id="dtoMOLabel"></span><strong id="dtoMOTotal"></strong></div><div class="summaryline"><span>Recambios</span><strong id="partsTotal">0,00 €</strong></div><div class="summaryline" id="dtoRecLine" hidden><span id="dtoRecLabel"></span><strong id="dtoRecTotal"></strong></div><div class="summaryline" id="dtoAceiteLine" hidden><span id="dtoAceiteLabel"></span><strong id="dtoAceiteTotal"></strong></div><div class="summaryline"><span>Base imponible</span><strong id="baseTotal">0,00 €</strong></div><div class="summaryline"><span id="vatLabel">IVA</span><strong id="vatTotal">0,00 €</strong></div><div class="summaryline total"><span>TOTAL</span><span id="grandTotal">0,00 €</span></div></div>
 <div id="priceWarning" class="warn no-print"></div><div class="small no-print" style="margin-top:12px">Los importes se calculan sin IVA en origen. Comprueba los datos y las tarifas antes de entregar el presupuesto.</div>
 </div></div>
@@ -155,6 +162,10 @@ function operationGroups(){const arr=operacionesDelModelo().map((x,i)=>({x,i}));
  return GRUPOS_OPERACIONES.map(name=>({name,items:arr.filter(({x})=>grupoOperacion(x)===name).sort((a,b)=>(ordenOperacion(a.x)-ordenOperacion(b.x))||(a.i-b.i)).map(({x})=>x)})).filter(g=>g.items.length);}
 function opCost(op){const center=currentCenter();let spare=0,missing=false;op.parts.forEach(p=>{const part=db.parts.find(x=>x.ref===p.ref);if(p.ref&&!part)missing=true;spare+=p.qty*(part?.price||0);});const labor=op.hours*(center?.rate||0);return {labor,spare,total:labor+spare,missing:!center?.rate||missing};}
 const abiertos=new Set();
+// Número de presupuesto: año, mes, día, hora y minuto en que se genera (no necesita contador)
+window.addEventListener('beforeprint',()=>{const t=new Date(),p=n=>String(n).padStart(2,'0');
+ $('printDate').textContent=($('quoteDate').value||'').split('-').reverse().join('/');
+ $('printNum').textContent=`${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}`;});
 const dtoOperacion=new Map();
 const pctDe=v=>v===''||v===undefined?null:Math.min(100,Math.max(0,Number(v)||0));
 // El aceite de motor se reconoce por la descripción del recambio en la hoja de precios
