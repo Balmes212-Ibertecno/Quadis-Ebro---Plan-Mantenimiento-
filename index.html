@@ -74,6 +74,10 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
 .summaryline[hidden]{display:none}
 .op .opdto{display:none;font-size:11px;margin-top:3px}.op:has(input[type=checkbox]:checked) .opdto{display:flex;flex-wrap:wrap;gap:6px}.opdto span{display:flex;flex-direction:column}
 .op .opdto input{width:64px;height:26px;padding:2px 6px}.opprice{text-align:right}.opprice s{font-weight:400;color:var(--muted)}
+.card:has(#center) .cardhead{padding:9px 14px}.card:has(#center) .cardbody{padding:10px 14px 12px}
+.card:has(#center) .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card:has(#center) .full{grid-column:1/-1}
+.field label{font-size:11px;margin-bottom:2px}.field input,.field select{height:34px;padding:0 8px;font-size:13px}
 @media print{body{background:#fff}.top{padding:12px 0;background:#fff;color:#0F1115;border-bottom:2px solid #B90607}.ebro-logo{box-shadow:none}.ebro-logo img{height:38px}.brand-divider{background:#C8D0D8}.brand p,.topright{color:#4B535D}.wrap{max-width:none;margin:0;padding:10px}.toolbar,.no-print{display:none!important}.layout{display:block}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.cardbody{padding:10px}.oplist{display:block}.op{padding:5px;margin:3px 0}.op{grid-template-columns:minmax(0,1fr) auto}.op input{display:none}.op.disabled{display:none}.summarycard{break-inside:avoid}.footer{display:none}.maintenance{background:#fff!important}.op:not(:has(input:checked)),.opgroup:not(:has(input:checked)),.opcount{display:none!important}}
 </style></head>
 <body>
@@ -93,7 +97,7 @@ button,.filebtn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cur
 <div class="grid">
 <div class="field"><label for="center">Centro</label><select id="center"><option value="">Selecciona centro</option></select></div>
 <div class="field"><label for="model">Modelo EBRO</label><select id="model"><option value="">Selecciona modelo</option></select></div>
-<div class="field"><label for="customer">Cliente</label><input id="customer" placeholder="Nombre y apellidos"></div>
+<div class="field full"><label for="customer">Cliente</label><input id="customer" placeholder="Nombre y apellidos"></div>
 <div class="field"><label for="plate">Matrícula</label><input id="plate" placeholder="0000 ABC" style="text-transform:uppercase"></div>
 <div class="field"><label for="quoteDate">Fecha del presupuesto</label><input id="quoteDate" type="date"></div>
 </div>
