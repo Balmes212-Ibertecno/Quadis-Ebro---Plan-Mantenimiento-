@@ -179,7 +179,7 @@ function descuentosOp(op,key){const c=opCost(op),o=dtoOperacion.get(key)||{},mo=
 // Cargos de mantenimiento (una vez por presupuesto; el chequeo electrónico solo no los genera)
 function cargosResiduos(){const ops=operacionesDelModelo().filter(o=>selected.has(o.model+'|'+o.code)&&esMantenimientoPeriodico(o)&&!esChequeo(o));if(!ops.length)return [0,0,0];
  let litros=0,recambios=0;ops.forEach(op=>{const d=descuentosOp(op,op.model+'|'+op.code);recambios+=opCost(op).spare-d.dtos[1]-d.dtos[2];op.parts.forEach(p=>{if(esAceiteMotor(p.ref))litros+=p.qty;});});
- const r=v=>Math.round(v*100)/100;return [r(litros*0.05),r(Math.min(recambios*0.03,15)),4.8];}
+ const r=v=>Math.round(v*100)/100;return [r(litros*0.06),r(Math.min(recambios*0.03,15)),4.8];}
 function pintarPrecios(){document.querySelectorAll('.op').forEach(row=>{const key=row.dataset.key;const op=operacionesDelModelo().find(o=>o.model+'|'+o.code===key);if(!op)return;const d=descuentosOp(op,key),el=row.querySelector('.opprice');el.textContent='';if(selected.has(key)&&d.bruto-d.neto>0.001){const antes=document.createElement('s');antes.textContent=fmt(d.bruto);el.append(antes,document.createElement('br'));el.append(fmt(d.neto));}else el.textContent=fmt(d.bruto);});}
 // Al imprimir se abren todos para que salgan las operaciones marcadas
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details.opgroup').forEach(d=>d.open=true));
